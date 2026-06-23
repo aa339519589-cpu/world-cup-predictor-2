@@ -1,0 +1,360 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #0a0e1a;
+  color: #e0e0e0;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header */
+header {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  padding: 40px 0;
+  text-align: center;
+  border-bottom: 3px solid #e2b714;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  color: #e2b714;
+  letter-spacing: 2px;
+}
+
+header p {
+  color: #aab;
+  margin-top: 8px;
+  font-size: 1rem;
+}
+
+/* Main */
+main {
+  padding: 30px 0;
+}
+
+/* Control Panel */
+.control-panel {
+  background: #1a1f35;
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin-bottom: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid #2a2f4a;
+}
+
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.filter-row label {
+  font-size: 0.9rem;
+  color: #99a;
+}
+
+.filter-row select {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid #3a3f5a;
+  background: #0f1428;
+  color: #e0e0e0;
+  font-size: 0.9rem;
+  cursor: pointer;
+  outline: none;
+}
+
+.filter-row select:focus {
+  border-color: #e2b714;
+}
+
+.btn-primary {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #e2b714, #f0c929);
+  color: #1a1a2e;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(226, 183, 20, 0.35);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.info-row {
+  color: #667;
+  font-size: 0.85rem;
+}
+
+/* Result Section */
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.result-header h2 {
+  font-size: 1.4rem;
+  color: #ddd;
+}
+
+.badge {
+  background: #2a2f4a;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  color: #99a;
+}
+
+.ranking-list {
+  background: #1a1f35;
+  border-radius: 12px;
+  padding: 8px;
+  border: 1px solid #2a2f4a;
+  margin-bottom: 24px;
+}
+
+.placeholder {
+  text-align: center;
+  padding: 40px;
+  color: #556;
+  font-size: 1.1rem;
+}
+
+.rank-item {
+  display: flex;
+  align-items: center;
+  padding: 14px 18px;
+  border-radius: 8px;
+  margin: 4px 0;
+  transition: background 0.2s;
+  cursor: pointer;
+}
+
+.rank-item:hover {
+  background: #252b48;
+}
+
+.rank-number {
+  width: 40px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #667;
+  flex-shrink: 0;
+}
+
+.rank-item:nth-child(1) .rank-number { color: #e2b714; }
+.rank-item:nth-child(2) .rank-number { color: #c0c0c0; }
+.rank-item:nth-child(3) .rank-number { color: #cd7f32; }
+
+.team-name {
+  flex: 1;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.probability-bar-container {
+  flex: 2;
+  height: 24px;
+  background: #0f1428;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 0 16px;
+  position: relative;
+}
+
+.probability-bar {
+  height: 100%;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #e2b714, #f5d742);
+  transition: width 0.6s ease;
+  min-width: 4px;
+}
+
+.probability-text {
+  width: 60px;
+  text-align: right;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #e2b714;
+  flex-shrink: 0;
+}
+
+/* Detail Section */
+#detail-section {
+  background: #1a1f35;
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 30px;
+  border: 1px solid #2a2f4a;
+}
+
+#detail-section h2 {
+  font-size: 1.3rem;
+  margin-bottom: 18px;
+  color: #e2b714;
+}
+
+.team-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.detail-card {
+  background: #0f1428;
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+}
+
+.detail-card .label {
+  font-size: 0.8rem;
+  color: #778;
+  margin-bottom: 6px;
+}
+
+.detail-card .value {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #e2b714;
+}
+
+.detail-card .sub {
+  font-size: 0.8rem;
+  color: #556;
+  margin-top: 4px;
+}
+
+.detail-history {
+  margin-top: 16px;
+}
+
+.detail-history h3 {
+  font-size: 1rem;
+  color: #aab;
+  margin-bottom: 8px;
+}
+
+.detail-history-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.history-chip {
+  background: #0f1428;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  border: 1px solid #2a2f4a;
+}
+
+.history-chip.champion {
+  border-color: #e2b714;
+  color: #e2b714;
+}
+
+.history-chip.runner-up {
+  border-color: #c0c0c0;
+  color: #c0c0c0;
+}
+
+.history-chip.semi {
+  border-color: #cd7f32;
+  color: #cd7f32;
+}
+
+/* History Table */
+.history-section {
+  margin-top: 10px;
+}
+
+.history-section h2 {
+  font-size: 1.3rem;
+  margin-bottom: 16px;
+  color: #ddd;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid #2a2f4a;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #1a1f35;
+}
+
+th {
+  background: #0f1428;
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 0.85rem;
+  color: #88a;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+td {
+  padding: 10px 16px;
+  border-top: 1px solid #252b48;
+  font-size: 0.9rem;
+}
+
+tr:hover td {
+  background: #252b48;
+}
+
+.champion-text {
+  color: #e2b714;
+  font-weight: 700;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 30px 0;
+  color: #445;
+  font-size: 0.8rem;
+  border-top: 1px solid #1a1f35;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  header h1 { font-size: 1.8rem; }
+  .control-panel { flex-direction: column; align-items: stretch; }
+  .filter-row { justify-content: center; }
+  .rank-item { flex-wrap: wrap; gap: 8px; }
+  .probability-bar-container { flex: 1 1 100%; order: 3; margin: 4px 0 0 40px; }
+  .probability-text { order: 2; }
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>世界杯历史预测器</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>🏆 世界杯历史预测器</h1>
+      <p>基于 1930-2022 历史数据，分析各国家队夺冠概率</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="control-panel">
+      <div class="filter-row">
+        <label for="edition-select">筛选至某届大赛：</label>
+        <select id="edition-select"></select>
+        <button id="predict-btn" class="btn-primary">🚀 开始预测</button>
+      </div>
+      <div class="info-row">
+        <span id="data-info">基于 1930-2022 全部 22 届数据</span>
+      </div>
+    </section>
+
+    <section id="result-section">
+      <div class="result-header">
+        <h2>夺冠概率排名</h2>
+        <span class="badge" id="as-of-badge"></span>
+      </div>
+      <div id="ranking-list" class="ranking-list">
+        <div class="placeholder">点击「开始预测」查看结果</div>
+      </div>
+    </section>
+
+    <section id="detail-section" style="display:none;">
+      <h2>球队详情</h2>
+      <div id="team-detail"></div>
+    </section>
+
+    <section class="history-section">
+      <h2>历届世界杯冠军一览</h2>
+      <div class="table-wrapper">
+        <table id="history-table">
+          <thead>
+            <tr>
+              <th>年份</th>
+              <th>主办国</th>
+              <th>冠军</th>
+              <th>亚军</th>
+              <th>比分</th>
+            </tr>
+          </thead>
+          <tbody id="history-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>数据来源：国际足联（FIFA）世界杯官方记录 · 仅供娱乐参考</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="predictor.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
